@@ -1,0 +1,27 @@
+# 本地配置与凭据
+.env
+*.env
+!config.example.env
+credentials.json
+allowlist.txt
+*.token.json
+*access_token*.json
+
+# 运行状态（绝不要提交）
+*-inbox.jsonl
+*.jsonl
+!requirements.txt
+outbox*.jsonl
+push-dedup.jsonl
+cursor.json
+watcher-status.json
+token-state.json
+seen_ids.txt
+typing_pending.json
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
