@@ -1,0 +1,7 @@
+# Muse 双渠道参考实现依赖
+# 微信 HTTP 层走系统 curl 二进制，不需要额外 Python 包。
+requests>=2.28
+qrcode>=7.4
+Pillow>=9.0
+# 飞书官方 SDK：仅 bridge / register 需要；push 走 requests 直调，不 import SDK
+lark-oapi>=1.0
