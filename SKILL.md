@@ -243,6 +243,10 @@ pgrep -af 'feishu_bridge.py'; pgrep -af 'supervisor.sh'
 **漏推（该推的没推）**
 
 1. `watcher-status.json` 的 `unknown_sources` 是否有新来源 → 触发源不认识会 fail-closed。
+   新 source 会随 runtime 演进反复出现（如 2026-12-14 的 `runtime.inference_retry_notice`，
+   只是运行时催 agent 回话的内部提醒），属常态小故障：确认它不携带用户/交接内容后加进
+   `KNOWN_SOURCES`，再清掉 `cursor.json` 与 `watcher-status.json` 里的 `unknown_sources`
+   记录并重启 watcher（必须停 watcher 时清，它启动时会从 cursor 读回计数并重写）。
 2. 主动交接有**两种**来源：`runtime.proactive_worker_handoff` 与
    `runtime.self_improvement`（`job_id` 以 `proactive` 开头）。只认一种必漏。
 3. `background_exec` / `subagent_progress` 应**继承**原触发源，不要重置成无。
