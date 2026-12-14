@@ -77,6 +77,7 @@ KNOWN_SOURCES = {
     "runtime.self_improvement",
     "runtime.tool_guidance",
     "runtime.merge_notice",
+    "runtime.inference_retry_notice",  # 运行时内部重试提醒，不改变触发源（2026-12-14 实测）
     "runtime.skill_invalidation",
     "runtime.injected_context_change",
     "runtime.proactive_worker_handoff",
