@@ -275,6 +275,8 @@ def invoke_wechat_push(text, account=config.WECHAT_ACCOUNT, push_script=None):
         return "failed", f"exec_error: {e}"
 
     out = ((r.stdout or "") + "\n" + (r.stderr or "")).strip()
+    if "PUSH_PAUSED" in out:
+        return "skipped", "WECHAT_PAUSED"
     if r.returncode == 0 and "PUSH_OK" in out:
         return "sent", "PUSH_OK"
     if r.returncode == 2:
@@ -289,6 +291,8 @@ def invoke_feishu_push(text):
 
     与微信 token 状态无关，失败只记录、不影响微信侧判定。
     """
+    if config.FEISHU_PAUSED_FLAG.exists():
+        return "skipped", "FEISHU_PAUSED"
     script = str(config.FEISHU_PUSH_SCRIPT)
     try:
         r = subprocess.run(
@@ -300,6 +304,8 @@ def invoke_feishu_push(text):
     except OSError as e:
         return "failed", f"exec_error: {e}"
     out = ((r.stdout or "") + "\n" + (r.stderr or "")).strip()
+    if "PUSH_PAUSED" in out:
+        return "skipped", "FEISHU_PAUSED"
     if r.returncode == 0 and "PUSH_OK" in out:
         return "sent", "PUSH_OK"
     return "failed", f"rc={r.returncode}: {out[:200]}"

@@ -186,6 +186,9 @@ def main():
     parser.add_argument("--reply", action="store_true",
                         help="this push replies to an inbound message; clear its lease")
     args = parser.parse_args()
+    if config.FEISHU_PAUSED_FLAG.exists():
+        print("PUSH_PAUSED")
+        return 0
     # 解析参数之后再建目录：--help 不应产生任何文件系统副作用。
     config.FEISHU_STATE_DIR.mkdir(parents=True, exist_ok=True)
     text = open(args.text_file, encoding="utf-8").read() if args.text_file else args.text

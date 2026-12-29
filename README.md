@@ -1,5 +1,10 @@
 # 把 Muse 接进微信 + 飞书双渠道（WeChat iLink + Feishu/Lark Bot）
 
+> **归档说明（2026-12-29）**：作者本人已停用这两个渠道（微信于 2026-12-14 暂停、
+> 飞书于 2026-12-29 停用，日常改用 Muse APP）。本仓库保留作记录与参考，
+> 不再维护更新；代码为停用前的最新版，含渠道暂停标志（见下「停用/暂停一个渠道」）。
+> 架构与实测记录见 [`ARCHITECTURE.md`](ARCHITECTURE.md)。
+
 **微信 iLink 官方协议 + 飞书 Bot 双渠道接入 Muse（Meta 个人 AI 助理）**：
 微信里能聊、飞书里也能聊，主动消息（定时播报、提醒、日报）自动双推两边，
 带去重、防漏、防串渠道。飞书渠道**没有微信 context_token 约 21–25 小时过期、
@@ -294,3 +299,19 @@ muse-dual-channel-skill/
   推送走 `im/v1/messages` 与 `auth/v3/tenant_access_token/internal`。
 
 本仓库是社区经验的脱敏整理，不含任何上游源码或私有实现。
+
+
+## 停用/暂停一个渠道
+
+两个推送出口都认暂停标志文件（路径可用 `MUSE_WECHAT_PAUSED_FLAG` /
+`MUSE_FEISHU_PAUSED_FLAG` 覆盖，默认在各自 state 目录下）：
+
+```bash
+touch ~/.muse-channels/wechat/WECHAT_PAUSED    # 微信推送立即跳过，输出 PUSH_PAUSED
+touch ~/.muse-channels/feishu/FEISHU_PAUSED    # 飞书推送立即跳过，输出 PUSH_PAUSED
+```
+
+`outbox_lib` 见标志返回 `("skipped", "WECHAT_PAUSED"|"FEISHU_PAUSED")`，
+不误报 sent、不积压补推。恢复 = 删除标志文件并重新拉起常驻进程
+（poll daemon / bridge / watcher）与相关 cron/hook。停用时记得同时停掉
+常驻进程与保活任务，否则保活 cron 本身会持续占用调度额度。

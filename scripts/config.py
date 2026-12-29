@@ -57,6 +57,8 @@ WECHAT_DEDUP_KEEP = _int("MUSE_WECHAT_DEDUP_KEEP", 3600)
 WECHAT_DEDUP_MIN_PREFIX = _int("MUSE_WECHAT_DEDUP_MIN_PREFIX", 30)
 # 微信推送出口脚本（outbox_lib 以子进程调用）
 WECHAT_PUSH_SCRIPT = _path("MUSE_WECHAT_PUSH_SCRIPT", SCRIPT_DIR / "wechat_push.py")
+# 暂停标志：文件存在时微信推送出口直接跳过（停用渠道时 touch，恢复时删除）
+WECHAT_PAUSED_FLAG = _path("MUSE_WECHAT_PAUSED_FLAG", WECHAT_STATE_DIR / "WECHAT_PAUSED")
 # iLink HTTP 网关地址（如无特殊要求不要改）
 ILINK_BASE_URL = os.environ.get("MUSE_ILINK_BASE_URL", "https://ilinkai.weixin.qq.com")
 
@@ -74,6 +76,8 @@ FEISHU_LEASE_MAX_RETRIES = _int("MUSE_FEISHU_LEASE_MAX_RETRIES", 3)
 FEISHU_TOKEN_REFRESH_MARGIN = _int("MUSE_FEISHU_TOKEN_REFRESH_MARGIN", 300)
 # 飞书推送出口脚本（outbox_lib 以子进程调用）
 FEISHU_PUSH_SCRIPT = _path("MUSE_FEISHU_PUSH_SCRIPT", SCRIPT_DIR / "feishu_push.py")
+# 暂停标志：文件存在时飞书推送出口直接跳过（停用渠道时 touch，恢复时删除）
+FEISHU_PAUSED_FLAG = _path("MUSE_FEISHU_PAUSED_FLAG", FEISHU_STATE_DIR / "FEISHU_PAUSED")
 # 扫码注册时创建的应用名
 FEISHU_APP_NAME = os.environ.get("MUSE_FEISHU_APP_NAME", "muse-feishu")
 # 扫码注册时的应用描述

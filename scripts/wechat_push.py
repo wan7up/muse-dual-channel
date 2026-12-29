@@ -210,6 +210,9 @@ def main():
     ap.add_argument("--force", action="store_true",
                     help="绕过去重，强制重发（默认窗口内相同内容只发一次）")
     args = ap.parse_args()
+    if config.WECHAT_PAUSED_FLAG.exists():
+        print("PUSH_PAUSED")
+        return
     config.ensure_dirs()
     if args.text_file:
         with open(args.text_file, encoding="utf-8") as f:
